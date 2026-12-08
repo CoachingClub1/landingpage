@@ -50,6 +50,10 @@ input:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible,
 .band{background:#16150f;background-image:radial-gradient(120% 100% at 20% 0%,rgba(255,106,31,.26) 0%,rgba(255,106,31,0) 64%);border-top:1px solid rgba(255,106,31,.22);border-bottom:1px solid rgba(255,106,31,.22)}
 .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;align-items:center;padding:12px 16px 18px;background:linear-gradient(180deg,rgba(12,12,11,0),#0c0c0b 26%)}
 .desk{display:none}
+.qc{display:flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:56px;border-radius:10px;border:1px solid rgba(240,237,232,.24);background:#16150f;color:#f0ede8}
+.qc.wa{color:#25d366;border-color:rgba(37,211,102,.45)}
+.talk{display:flex;gap:10px;margin-top:14px}
+.talk a{flex:1;gap:8px}
 @media (min-width:860px){
  .wrap{padding:0 44px}
  .sec{padding:72px 0}
@@ -326,6 +330,8 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 <input type="hidden" name="goal" value="Lose weight"><input type="hidden" name="sessions per week" value="2×"><button type="submit" id="submit-btn" class="submit">Book your free consultation →</button>
 </form>
 <div class="micro" style="text-align:center">No obligation · Your details stay with me · Spaces limited to keep quality high</div>
+<div class="micro" style="text-align:center;margin-top:18px;color:#8f8a83">Rather just talk?</div>
+<div class="talk"><a href="tel:+447940990498" class="btn-ghost" data-track="phone_click"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call Jack</a><a href="https://wa.me/447940990498?text=Hi%20Jack%2C%20I%27m%20interested%20in%20personal%20training" class="btn-ghost" data-track="whatsapp_click" target="_blank" rel="noopener" style="color:#25d366;border-color:rgba(37,211,102,.45)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
 </div>
 </section>
 
@@ -343,11 +349,13 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 
 <footer class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:26px;padding-bottom:30px;font:400 12px/1.6 Inter,sans-serif;color:#6d6862">
 <span>The Coaching Club · Sheffield</span>
-<span style="color:#8f8a83">07940 990 498</span>
+<a href="tel:+447940990498" data-track="phone_click" style="color:#c9c3bb">07940 990 498</a>
 </footer>
 
 <div class="stickybar">
 <a href="#apply" class="btn" style="flex:1">Book your free consultation</a>
+<a href="tel:+447940990498" class="qc" data-track="phone_click" aria-label="Call Jack"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+<a href="https://wa.me/447940990498?text=Hi%20Jack%2C%20I%27m%20interested%20in%20personal%20training" class="qc wa" data-track="whatsapp_click" target="_blank" rel="noopener" aria-label="WhatsApp Jack"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 </div>
 
 </div>
@@ -358,7 +366,7 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
   document.addEventListener('click',function(e){
     var c=e.target.closest&&e.target.closest('.chip');
     if(c){var g=c.getAttribute('data-group');f.querySelectorAll('.chip[data-group="'+g+'"]').forEach(function(x){x.classList.remove('on')});c.classList.add('on');f.querySelector('input[name="'+(g==='goal'?'goal':'sessions per week')+'"]').value=c.getAttribute('data-value');return;}
-    var a=e.target.closest&&e.target.closest('a[href="#apply"]');if(a)track('cta_click');
+    var a=e.target.closest&&e.target.closest('a[href="#apply"]');if(a)track('cta_click');var q=e.target.closest&&e.target.closest('[data-track]');if(q)track(q.getAttribute('data-track'));
   },true);
   f.addEventListener('submit',function(e){
     e.preventDefault();btn.textContent='Sending…';btn.disabled=true;
