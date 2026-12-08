@@ -50,6 +50,10 @@ input:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible,
 .band{background:#16150f;background-image:radial-gradient(120% 100% at 20% 0%,rgba(255,106,31,.26) 0%,rgba(255,106,31,0) 64%);border-top:1px solid rgba(255,106,31,.22);border-bottom:1px solid rgba(255,106,31,.22)}
 .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;align-items:center;padding:12px 16px 18px;background:linear-gradient(180deg,rgba(12,12,11,0),#0c0c0b 26%)}
 .desk{display:none}
+@media (min-width:860px){.mob-only{display:none}}
+@media (max-width:859px){#results .g3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;-webkit-overflow-scrolling:touch}#results .g3>div{flex:0 0 80%;scroll-snap-align:start}}
+.stickybar.off{opacity:0;pointer-events:none;transform:translateY(100%)}
+.stickybar{transition:opacity .2s,transform .2s}
 .qc{display:flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:56px;border-radius:10px;border:1px solid rgba(240,237,232,.24);background:#16150f;color:#f0ede8}
 .qc.wa{color:#25d366;border-color:rgba(37,211,102,.45)}
 .talk{display:flex;gap:10px;margin-top:14px}
@@ -95,8 +99,8 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 <picture><source media="(max-width:859px)" srcset="img/hero-mobile.webp" width="720" height="960"><img src="img/hero.webp" width="883" height="883" fetchpriority="high" decoding="async" alt="Jack coaching a client at The Coaching Club in Sheffield" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%"></picture>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,11,.55) 0%,rgba(12,12,11,.3) 30%,rgba(12,12,11,.97) 80%)"></div>
 <div class="wrap" style="position:relative;padding-top:40px;padding-bottom:32px;width:100%">
-<div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,106,31,.5);background:rgba(255,106,31,.1);border-radius:100px;padding:7px 13px;font:500 11px/1 Inter,sans-serif;color:#ffb489;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px">Sheffield · 4 spaces this month</div>
-<h1 class="h1" style="max-width:15ch">Fitter. Stronger. More confident. <span style="color:#ff6a1f">For good this time.</span></h1>
+<div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,106,31,.5);background:rgba(255,106,31,.1);border-radius:100px;padding:7px 13px;font:500 11px/1 Inter,sans-serif;color:#ffb489;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px">Everlast Gym · Sheffield S6</div>
+<h1 class="h1" style="max-width:15ch">Personal Trainer in Sheffield. <span style="color:#ff6a1f">1-2-1 coaching that sticks.</span></h1>
 <p class="lede" style="color:#c9c3bb;max-width:34ch">1-2-1 coaching built around your job, your kids and your life — not a plan you'll quit by March.</p>
 <a href="#apply" class="btn" style="margin-bottom:12px">Book your free consultation →</a>
 <div class="micro" style="text-align:center;margin-bottom:14px">Takes 2 minutes · No pressure, no pitch · From £160/month</div>
@@ -116,6 +120,37 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 <span>Mo <b style="color:#ff6a1f;font-weight:500">−30kg, training for Hyrox</b></span><span>Kate <b style="color:#ff6a1f;font-weight:500">confident on the gym floor</b></span><span>Mark <b style="color:#ff6a1f;font-weight:500">−28kg</b></span><span>Hasan <b style="color:#ff6a1f;font-weight:500">loves training now</b></span><span>Gemma <b style="color:#ff6a1f;font-weight:500">back after a baby, twice</b></span><span>David <b style="color:#ff6a1f;font-weight:500">−40kg</b></span><span>John <b style="color:#ff6a1f;font-weight:500">dad bod to built</b></span><span>Heather <b style="color:#ff6a1f;font-weight:500">new PBs every month</b></span>
 </div>
 </div>
+
+<section id="apply" class="sec wrap" style="scroll-margin-top:70px">
+<div class="card" style="border-color:rgba(255,106,31,.32);padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.5)">
+<div class="kick" style="margin-bottom:12px">4 spaces this month</div>
+<h2 class="h2" style="font-size:clamp(24px,6vw,32px)">Book your free consultation</h2>
+<p style="margin:0 0 22px;font:400 14px/1.65 Inter,sans-serif;color:#8f8a83">Takes a minute. I read every one myself and text you back the same day.</p>
+<form id="apply-form" action="https://formspree.io/f/mgoggeep" method="POST">
+<label style="display:block;margin-bottom:12px"><span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:8px">Your name</span><input name="name" required="required" placeholder="First name" style="width:100%;min-height:50px;border:1px solid rgba(240,237,232,.18);border-radius:10px;padding:13px 14px;color:#f0ede8;background:#0c0c0b"></label>
+<label style="display:block;margin-bottom:12px"><span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:8px">Email <span style="color:#6d6862">— optional</span></span><input name="email" type="email" placeholder="you@email.com" style="width:100%;min-height:50px;border:1px solid rgba(240,237,232,.18);border-radius:10px;padding:13px 14px;color:#f0ede8;background:#0c0c0b"></label>
+<label style="display:block;margin-bottom:12px"><span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:8px">Mobile <span style="color:#6d6862">— quickest way to reach you</span></span><input name="phone" type="tel" required="required" placeholder="07…" style="width:100%;min-height:50px;border:1px solid rgba(240,237,232,.18);border-radius:10px;padding:13px 14px;color:#f0ede8;background:#0c0c0b"></label>
+<div style="margin-bottom:12px">
+<span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:9px">What's your main goal?</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="chip on" data-group="goal" data-value="Lose weight">Lose weight</button><button type="button" class="chip" data-group="goal" data-value="Get stronger">Get stronger</button><button type="button" class="chip" data-group="goal" data-value="Feel fitter">Feel fitter</button><button type="button" class="chip" data-group="goal" data-value="All of it">All of it</button>
+</div>
+</div>
+<div style="margin-bottom:18px">
+<span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:9px">Sessions a week you could realistically do</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="chip" data-group="freq" data-value="1×">1×</button><button type="button" class="chip on" data-group="freq" data-value="2×">2×</button><button type="button" class="chip" data-group="freq" data-value="3×">3×</button><button type="button" class="chip" data-group="freq" data-value="Not sure">Not sure</button>
+</div>
+</div>
+<input type="hidden" name="_subject" value="New consultation enquiry — coachingclubuk.com">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<input type="hidden" name="goal" value="Lose weight"><input type="hidden" name="sessions per week" value="2×"><button type="submit" id="submit-btn" class="submit">Book your free consultation →</button>
+</form>
+<div class="micro" style="text-align:center">No obligation · Your details stay with me · Spaces limited to keep quality high</div>
+<div class="micro" style="text-align:center;margin-top:18px;color:#8f8a83">Rather just talk?</div>
+<div class="talk"><a href="https://wa.me/447940990498?text=Hi%20Jack%2C%20I%27m%20interested%20in%20personal%20training" class="btn-ghost" data-track="whatsapp_click" target="_blank" rel="noopener" style="color:#25d366;border-color:rgba(37,211,102,.45)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
+</div>
+</section>
 
 <section class="sec wrap">
 <h2 class="h2" style="max-width:18ch">You've started before. Then life got in the way.</h2>
@@ -141,6 +176,7 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 <div class="kick">Results</div>
 <h2 class="h2">Real people, real results</h2>
 <p class="lede">Busy jobs. Kids. Night shifts. Bad knees. All of them thought they'd be the exception.</p>
+<div class="micro mob-only" style="margin:-6px 0 12px">Swipe for more →</div>
 <div class="grid g3">
 <div style="border:1px solid rgba(240,237,232,.12);border-radius:12px;overflow:hidden;background:#141312">
 <div style="position:relative"><img src="img/mo.webp" width="600" height="800" loading="lazy" decoding="async" alt="Mo holding the weight he lost" style="width:100%;aspect-ratio:3/4;object-fit:cover"><div style="position:absolute;left:12px;bottom:12px;background:rgba(12,12,11,.82);border:1px solid rgba(255,106,31,.5);border-radius:100px;padding:6px 12px;font:600 13px/1 Inter,sans-serif;color:#ff8a4c">−30kg</div></div>
@@ -226,7 +262,7 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 <div class="kick">What you get</div>
 <h2 class="h2">Everything's included</h2>
 <div class="card" style="padding:24px;border-color:rgba(255,106,31,.3)">
-<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Weekly 1-2-1 sessions in a private Sheffield studio</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">A training plan rebuilt around you every month</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Simple nutrition guidance — no meal plans, no banned foods</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Message support between sessions when life gets messy</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Monthly check-ins: photos, numbers, and how you actually feel</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">A coach who notices when you go quiet</span></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Weekly 1-2-1 sessions at Everlast Gym, Sheffield S6</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">A training plan rebuilt around you every month</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Simple nutrition guidance — no meal plans, no banned foods</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Message support between sessions when life gets messy</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">Monthly check-ins: photos, numbers, and how you actually feel</span></div><div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(240,237,232,.09)"><span style="color:#ff6a1f;font:500 15px/1.5 Inter,sans-serif">✓</span><span style="font:400 14.5px/1.5 Inter,sans-serif;color:#c9c3bb">A coach who notices when you go quiet</span></div>
 
 <div style="padding-top:20px;margin-top:6px">
 <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><span style="font:300 34px/1 Inter,sans-serif;color:#faf8f5">From £160</span><span class="micro">/month</span></div>
@@ -272,7 +308,7 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 <span style="border:1px solid rgba(240,237,232,.16);border-radius:100px;padding:7px 13px;font:400 12px/1 Inter,sans-serif;color:#b3ada5">BSc Sport &amp; Exercise Science</span>
 <span style="border:1px solid rgba(240,237,232,.16);border-radius:100px;padding:7px 13px;font:400 12px/1 Inter,sans-serif;color:#b3ada5">Level 3 Personal Trainer</span>
 <span style="border:1px solid rgba(240,237,232,.16);border-radius:100px;padding:7px 13px;font:400 12px/1 Inter,sans-serif;color:#b3ada5">Insured &amp; DBS checked</span>
-<span style="border:1px solid rgba(240,237,232,.16);border-radius:100px;padding:7px 13px;font:400 12px/1 Inter,sans-serif;color:#b3ada5">Sheffield studio</span>
+<span style="border:1px solid rgba(240,237,232,.16);border-radius:100px;padding:7px 13px;font:400 12px/1 Inter,sans-serif;color:#b3ada5">Everlast Gym, Sheffield S6</span>
 </div>
 </div>
 <div style="border-radius:12px;overflow:hidden;margin-top:24px"><img src="img/coach-jack.webp" width="800" height="800" loading="lazy" decoding="async" alt="Jack Oxlade coaching" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:12px;aspect-ratio:1/1;object-fit:cover;object-position:center top"></div>
@@ -304,36 +340,6 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
 <details style="border-bottom:1px solid rgba(240,237,232,.12);padding:6px 0"><summary style="font:500 15.5px/1.4 Inter,sans-serif;color:#faf8f5;cursor:pointer;list-style:none">What actually happens on the free call?</summary><p style="margin:6px 0 16px;font:400 14px/1.7 Inter,sans-serif;color:#8f8a83;max-width:56ch">Twenty minutes. I ask what you've tried, what your week looks like and what you want to be able to do. You ask me anything. Then we both decide — no follow-up spam either way.</p></details>
 </section>
 
-<section id="apply" class="sec wrap" style="padding-top:0;scroll-margin-top:70px">
-<div class="card" style="border-color:rgba(255,106,31,.32);padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.5)">
-<div class="kick" style="margin-bottom:12px">4 spaces this month</div>
-<h2 class="h2" style="font-size:clamp(24px,6vw,32px)">Book your free consultation</h2>
-<p style="margin:0 0 22px;font:400 14px/1.65 Inter,sans-serif;color:#8f8a83">Two minutes to fill in. I read every one myself and reply within two days.</p>
-<form id="apply-form" action="https://formspree.io/f/mgoggeep" method="POST">
-<label style="display:block;margin-bottom:12px"><span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:8px">Your name</span><input name="name" required="required" placeholder="First name" style="width:100%;min-height:50px;border:1px solid rgba(240,237,232,.18);border-radius:10px;padding:13px 14px;color:#f0ede8;background:#0c0c0b"></label>
-<label style="display:block;margin-bottom:12px"><span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:8px">Email</span><input name="email" type="email" required="required" placeholder="you@email.com" style="width:100%;min-height:50px;border:1px solid rgba(240,237,232,.18);border-radius:10px;padding:13px 14px;color:#f0ede8;background:#0c0c0b"></label>
-<label style="display:block;margin-bottom:12px"><span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:8px">Mobile <span style="color:#6d6862">— quickest way to reach you</span></span><input name="phone" type="tel" required="required" placeholder="07…" style="width:100%;min-height:50px;border:1px solid rgba(240,237,232,.18);border-radius:10px;padding:13px 14px;color:#f0ede8;background:#0c0c0b"></label>
-<div style="margin-bottom:12px">
-<span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:9px">What's your main goal?</span>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="chip on" data-group="goal" data-value="Lose weight">Lose weight</button><button type="button" class="chip" data-group="goal" data-value="Get stronger">Get stronger</button><button type="button" class="chip" data-group="goal" data-value="Feel fitter">Feel fitter</button><button type="button" class="chip" data-group="goal" data-value="All of it">All of it</button>
-</div>
-</div>
-<div style="margin-bottom:18px">
-<span style="display:block;font:400 12px/1 Inter,sans-serif;color:#b3ada5;margin-bottom:9px">Sessions a week you could realistically do</span>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="chip" data-group="freq" data-value="1×">1×</button><button type="button" class="chip on" data-group="freq" data-value="2×">2×</button><button type="button" class="chip" data-group="freq" data-value="3×">3×</button><button type="button" class="chip" data-group="freq" data-value="Not sure">Not sure</button>
-</div>
-</div>
-<input type="hidden" name="_subject" value="New consultation enquiry — coachingclubuk.com">
-<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<input type="hidden" name="goal" value="Lose weight"><input type="hidden" name="sessions per week" value="2×"><button type="submit" id="submit-btn" class="submit">Book your free consultation →</button>
-</form>
-<div class="micro" style="text-align:center">No obligation · Your details stay with me · Spaces limited to keep quality high</div>
-<div class="micro" style="text-align:center;margin-top:18px;color:#8f8a83">Rather just talk?</div>
-<div class="talk"><a href="https://wa.me/447940990498?text=Hi%20Jack%2C%20I%27m%20interested%20in%20personal%20training" class="btn-ghost" data-track="whatsapp_click" target="_blank" rel="noopener" style="color:#25d366;border-color:rgba(37,211,102,.45)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
-</div>
-</section>
 
 <section class="band">
 <div class="wrap" style="padding-top:52px;padding-bottom:52px;text-align:center">
@@ -369,7 +375,7 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
   },true);
   f.addEventListener('submit',function(e){
     e.preventDefault();btn.textContent='Sending…';btn.disabled=true;
-    fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;btn.className='submit sent';btn.textContent="Got it — I'll be in touch within 2 days";track('consultation_form_submit');f.reset();}).catch(function(){btn.className='submit error';btn.textContent="Didn't send — check connection and try again";btn.disabled=false;});
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;btn.className='submit sent';btn.textContent="Got it — I'll text you today";track('consultation_form_submit');f.reset();}).catch(function(){btn.className='submit error';btn.textContent="Didn't send — check connection and try again";btn.disabled=false;});
   });
   window.addEventListener('load',function(){setTimeout(function(){
     if(window.google_tag_manager)return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
@@ -434,5 +440,6 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
   }, true);
 })();
 </script>
+<script>(function(){var b=document.querySelector('.stickybar'),a=document.getElementById('apply');if(!b||!a||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)},{rootMargin:'0px 0px -80px 0px'}).observe(a);})();</script>
 </body>
 </html>
