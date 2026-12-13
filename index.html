@@ -378,6 +378,8 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
   });
 })();
 </script>
+<!-- Email campaign prefill: #n=Name&e=email fills the form, then clears the hash (13 Dec 2026) -->
+<script>(function(){var h=location.hash;if(!/[#&](n|e)=/.test(h))return;var q=new URLSearchParams(h.slice(1)),f=document.querySelector('form[action*="formspree"]');if(f){[['n','name'],['e','email']].forEach(function(k){var v=(q.get(k[0])||'').trim(),el=f.querySelector('[name="'+k[1]+'"]');if(v&&el&&!el.value)el.value=v.slice(0,100);});}try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}})();</script>
 <!-- Ads tracking hardening - added 12 Sep 2026 -->
 <script>
 (function () {
