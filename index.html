@@ -376,10 +376,6 @@ window.addEventListener('load',function(){setTimeout(l,1500)});['scroll','pointe
     e.preventDefault();btn.textContent='Sending…';btn.disabled=true;
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;btn.className='submit sent';btn.textContent="Got it — I'll text you today";track('consultation_form_submit');f.reset();}).catch(function(){btn.className='submit error';btn.textContent="Didn't send — check connection and try again";btn.disabled=false;});
   });
-  window.addEventListener('load',function(){setTimeout(function(){
-    if(window.google_tag_manager)return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-    ['GTM-5TX4CLC'].forEach(function(id){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+id;document.head.appendChild(s);});
-  },1500);});
 })();
 </script>
 <!-- Ads tracking hardening - added 12 Sep 2026 -->
